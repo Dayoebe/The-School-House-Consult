@@ -10,5 +10,6 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(AdminUserSeeder::class);
         $this->call(SiteContentSeeder::class);
+        $this->call(SparkTeacherAcademySeeder::class);
     }
 }

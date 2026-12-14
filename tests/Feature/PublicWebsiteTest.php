@@ -33,7 +33,7 @@ class PublicWebsiteTest extends TestCase
             $response = $this->get($url)->assertOk()->assertSee('name="description"', false)->assertSee('rel="canonical"', false)->assertSee('property="og:image"', false);
             $this->assertSame(1, substr_count($response->getContent(), '<h1'), $url);
         }
-        $this->get('/')->assertSee('Elevating')->assertSee('Adedamola Ogidan')->assertSee('delivering excellence in education');
+        $this->get('/')->assertSee('Stronger institutions.')->assertSee('Adedamola Ogidan')->assertSee('Educational excellence is built deliberately.');
         $this->get('/services')->assertSee('Institutional &amp; Strategy', false)->assertSee('Parent and Community Engagement');
         $this->get('/summer-spark')->assertSee('Ages 2–15')->assertSee('Tracing, colouring and matching')->assertSee('life skills');
     }

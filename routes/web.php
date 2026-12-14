@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminInboxController;
 use App\Http\Controllers\AdminProgramController;
+use App\Http\Controllers\AdminProgramRegistrationController;
 use App\Http\Controllers\AdminServiceController;
 use App\Http\Controllers\AdminSiteSettingController;
 use App\Http\Controllers\AdminUserController;
@@ -44,7 +45,6 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware(['auth', 'admin'])->group(function (): void {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
-        Route::get('/{section}', AdminDashboardController::class)->name('section');
         Route::patch('/users/{user}/role', [AdminUserController::class, 'updateRole'])->name('users.role');
         Route::patch('/consultations/{consultation}/status', [AdminInboxController::class, 'updateConsultationStatus'])->name('consultations.status');
         Route::delete('/consultations/{consultation}', [AdminInboxController::class, 'destroyConsultation'])->name('consultations.destroy');
@@ -55,6 +55,9 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::post('/programs', [AdminProgramController::class, 'store'])->name('programs.store');
         Route::patch('/programs/{programId}', [AdminProgramController::class, 'update'])->name('programs.update');
         Route::delete('/programs/{programId}', [AdminProgramController::class, 'destroy'])->name('programs.destroy');
+        Route::patch('/program-registrations/{programRegistration}', [AdminProgramRegistrationController::class, 'update'])->name('program-registrations.update');
+        Route::get('/program-registrations-export', [AdminProgramRegistrationController::class, 'export'])->name('program-registrations.export');
         Route::patch('/settings', [AdminSiteSettingController::class, 'update'])->name('settings.update');
+        Route::get('/{section}', AdminDashboardController::class)->name('section');
     });
 });
