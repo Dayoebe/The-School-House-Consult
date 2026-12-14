@@ -10,7 +10,7 @@ class ConsultationRequest extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['full_name', 'organisation', 'email', 'phone', 'organisation_type', 'service_id', 'message', 'preferred_contact_method'];
+    protected $fillable = ['full_name', 'organisation', 'email', 'phone', 'organisation_type', 'service_id', 'message', 'preferred_contact_method', 'status'];
 
     protected function casts(): array
     {

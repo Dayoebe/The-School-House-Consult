@@ -71,6 +71,7 @@ class SitePage extends Component
             $data['articles'] = Article::published()->with('category')->latest('published_at')->limit(3)->get();
             $data['caseStudies'] = CaseStudy::published()->latest('published_at')->limit(2)->get();
             $data['programs'] = Program::published()->latest()->limit(3)->get();
+            $data['sparkTeacherAcademy'] = Program::published()->where('slug', 'spark-teacher-academy')->first();
         }
         if ($this->page === 'programs.index') {
             $data['programs'] = Program::published()->latest()->paginate(9);
@@ -97,6 +98,14 @@ class SitePage extends Component
             $metaDescription = $record->seo_description ?: ($record->excerpt ?: ($record->summary ?: $record->description));
             if ($record instanceof Program) {
                 $metaDescription = RichText::plainText($metaDescription);
+                if ($record->slug === 'spark-teacher-academy') {
+                    $data['programFaqs'] = collect([
+                        (object) ['question' => 'How is the programme delivered?', 'answer' => 'The Spark Teacher Academy is delivered online.'],
+                        (object) ['question' => 'When are the weekly sessions?', 'answer' => $record->session_schedule ?: 'The weekly session schedule will be confirmed by The School House Consult.'],
+                        (object) ['question' => 'What is the programme investment?', 'answer' => $record->investment_amount ? 'The programme investment is ₦'.number_format($record->investment_amount).'.' : 'The programme investment will be confirmed by The School House Consult.'],
+                        (object) ['question' => 'Does submitting the form confirm my place?', 'answer' => 'No. The form submits an application for review. The School House Consult will contact applicants using the supplied details.'],
+                    ]);
+                }
             }
             $meta[$this->page] = [$record->seo_title ?: $record->title, $metaDescription];
             if ($record->featured_image) {
@@ -126,7 +135,7 @@ class SitePage extends Component
             $canonical,
             $image,
             $record,
-            isset($data['faqs']) ? $data['faqs']->all() : [],
+            isset($data['programFaqs']) ? $data['programFaqs']->all() : (isset($data['faqs']) ? $data['faqs']->all() : []),
         );
 
         return view('livewire.site-page', $data)->layout('layouts.app', compact('seo'));

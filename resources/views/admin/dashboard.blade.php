@@ -4,6 +4,7 @@
             null => 'Good morning, Super Admin.',
             'services' => 'Services',
             'programs' => 'Programs & training',
+            'program-registrations' => 'Programme registrations',
             'team' => 'Team members',
             'resources' => 'Resources',
             'case-studies' => 'Case studies',
@@ -70,6 +71,8 @@
                         @include('admin.sections.services')
                     @elseif($section === 'programs')
                         @include('admin.sections.programs')
+                    @elseif($section === 'program-registrations')
+                        @include('admin.sections.program-registrations')
                     @elseif($section === 'consultations')
                         <section x-data="{ status: '{{ $consultationStatus }}' }" class="rounded-[28px] border border-[#dce7e1] bg-white p-7 shadow-[0_12px_35px_rgba(11,42,91,.05)] sm:p-10">
                             <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><span class="inline-flex rounded-full bg-[#fff3ee] px-3 py-1 text-[10px] font-bold uppercase tracking-[.15em] text-coral">Inbox / consultation forms</span><h2 class="mt-5 font-display text-4xl font-semibold tracking-[-.05em] text-navy">Consultation requests</h2><p class="mt-3 text-sm text-muted">{{ $consultations->count() }} matching requests. Expand a row to read the full response.</p></div><form method="GET" action="{{ route('admin.section', ['section' => 'consultations']) }}"><label class="mr-2 text-xs font-semibold text-muted" for="consultation-status">Show</label><select id="consultation-status" class="rounded-lg border border-[#cbd8d2] bg-white px-3 py-2 text-xs font-semibold text-navy" name="status" onchange="this.form.submit()"><option value="" @selected($consultationStatus === '')>All requests</option><option value="new" @selected($consultationStatus === 'new')>New</option><option value="in-progress" @selected($consultationStatus === 'in-progress')>In progress</option><option value="resolved" @selected($consultationStatus === 'resolved')>Resolved</option><option value="archived" @selected($consultationStatus === 'archived')>Archived</option></select></form></div>

@@ -12,6 +12,7 @@ return [
         'items' => [
             ['label' => 'Services', 'route' => 'admin.section', 'params' => ['section' => 'services'], 'icon' => 'grid'],
             ['label' => 'Programs & training', 'route' => 'admin.section', 'params' => ['section' => 'programs'], 'icon' => 'book'],
+            ['label' => 'Programme registrations', 'route' => 'admin.section', 'params' => ['section' => 'program-registrations'], 'icon' => 'people'],
             ['label' => 'Team members', 'route' => 'admin.section', 'params' => ['section' => 'team'], 'icon' => 'people'],
             ['label' => 'Resources', 'route' => 'admin.section', 'params' => ['section' => 'resources'], 'icon' => 'document'],
             ['label' => 'Case studies', 'route' => 'admin.section', 'params' => ['section' => 'case-studies'], 'icon' => 'growth'],

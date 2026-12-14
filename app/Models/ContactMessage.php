@@ -9,7 +9,7 @@ class ContactMessage extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['full_name', 'email', 'subject', 'message'];
+    protected $fillable = ['full_name', 'email', 'subject', 'message', 'status'];
 
     protected function casts(): array
     {

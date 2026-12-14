@@ -8,9 +8,11 @@ use App\Models\ConsultationRequest;
 use App\Models\ContactMessage;
 use App\Models\Faq;
 use App\Models\Program;
+use App\Models\ProgramRegistration;
 use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -27,7 +29,7 @@ class AdminDashboardController extends Controller
         }
 
         abort_unless($section === null || in_array($section, [
-            'services', 'programs', 'team', 'resources', 'case-studies', 'faqs', 'consultations', 'messages', 'settings', 'users',
+            'services', 'programs', 'program-registrations', 'team', 'resources', 'case-studies', 'faqs', 'consultations', 'messages', 'settings', 'users',
         ], true), 404);
 
         $newConsultations = ConsultationRequest::where('status', 'new')->count();
@@ -60,6 +62,22 @@ class AdminDashboardController extends Controller
             $status => ConsultationRequest::where('status', $status)->count() + ContactMessage::where('status', $status)->count(),
         ]);
 
+        $registrationSearch = trim($request->string('search')->toString());
+        $registrationStatus = $request->string('registration_status')->toString();
+        $registrationProgramId = $request->integer('program_id');
+        $registrationSort = $request->string('sort')->toString() === 'oldest' ? 'oldest' : 'newest';
+        $registrationQuery = ProgramRegistration::query()
+            ->with('program')
+            ->when($registrationSearch !== '', fn (Builder $query) => $query->where(function (Builder $query) use ($registrationSearch): void {
+                $query->where('full_name', 'like', "%{$registrationSearch}%")
+                    ->orWhere('email', 'like', "%{$registrationSearch}%")
+                    ->orWhere('phone', 'like', "%{$registrationSearch}%")
+                    ->orWhere('institution', 'like', "%{$registrationSearch}%");
+            }))
+            ->when(in_array($registrationStatus, ProgramRegistration::STATUSES, true), fn (Builder $query) => $query->where('status', $registrationStatus))
+            ->when($registrationProgramId > 0, fn (Builder $query) => $query->where('program_id', $registrationProgramId))
+            ->orderBy('created_at', $registrationSort === 'oldest' ? 'asc' : 'desc');
+
         return view('admin.dashboard', [
             'section' => $section,
             'stats' => [
@@ -88,6 +106,14 @@ class AdminDashboardController extends Controller
             'consultationStatus' => $consultationStatus,
             'servicesForAdmin' => $section === 'services' ? Service::query()->orderBy('category')->orderBy('sort_order')->orderBy('title')->get() : collect(),
             'programsForAdmin' => $section === 'programs' ? Program::query()->with('images')->latest()->get() : collect(),
+            'programRegistrations' => $section === 'program-registrations' ? $registrationQuery->paginate(25)->withQueryString() : collect(),
+            'registrationPrograms' => $section === 'program-registrations' ? Program::query()->whereHas('registrations')->orderBy('title')->get() : collect(),
+            'registrationCounts' => collect(ProgramRegistration::STATUSES)->mapWithKeys(fn (string $status): array => [$status => ProgramRegistration::query()->where('status', $status)->count()]),
+            'registrationTotal' => ProgramRegistration::query()->count(),
+            'registrationSearch' => $registrationSearch,
+            'registrationStatus' => in_array($registrationStatus, ProgramRegistration::STATUSES, true) ? $registrationStatus : '',
+            'registrationProgramId' => $registrationProgramId,
+            'registrationSort' => $registrationSort,
             'messages' => ContactMessage::query()->latest()->get(),
             'users' => User::query()->latest()->get(),
             'siteSettings' => config('site'),
