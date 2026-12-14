@@ -103,7 +103,7 @@ class SeoController extends Controller
                 ? asset($featuredImagePath)
                 : asset('images/social-card.png');
             $urls->push([
-                'loc' => route($routeName, $record),
+                'loc' => $record instanceof Program ? $record->publicUrl() : route($routeName, $record),
                 'lastmod' => $record->updated_at?->toAtomString(),
                 'changefreq' => $record instanceof Article ? 'monthly' : 'weekly',
                 'priority' => '0.8',

@@ -26,17 +26,18 @@ class SparkTeacherAcademyTest extends TestCase
             'seo_description' => 'A focused description for the academy.',
         ]);
 
-        $this->get(route('programs.show', $program))
+        $this->get($program->publicUrl())
             ->assertOk()->assertSee('The Spark Teacher Academy')->assertSee('Cohort 1')
             ->assertSee('Saturday, 9 January')->assertSee('Saturday, 27 March')->assertSee('₦50,000')
             ->assertSee('Certificate of completion')->assertSee("The Spark Teacher's Manual")
             ->assertSee('Full name')->assertSee('A focused description for the academy.', false)
             ->assertDontSee('Saturday, 9 January 2027');
         $home = $this->get('/')->assertOk()->assertSee('teacher-academy', false)->assertSee('The Spark Teacher Academy')->assertSee('Teacher Academy');
-        $this->assertGreaterThanOrEqual(4, substr_count($home->getContent(), route('programs.show', $program)));
+        $this->assertGreaterThanOrEqual(4, substr_count($home->getContent(), $program->publicUrl()));
         $programs = $this->get(route('programs.index'))->assertOk()->assertSee('The Spark Teacher Academy');
-        $this->assertGreaterThanOrEqual(3, substr_count($programs->getContent(), route('programs.show', $program)));
-        $this->get('/sitemap.xml')->assertOk()->assertSee('/programs/spark-teacher-academy');
+        $this->assertGreaterThanOrEqual(3, substr_count($programs->getContent(), $program->publicUrl()));
+        $this->get('/sitemap.xml')->assertOk()->assertSee('/spark-teacher-academy')->assertDontSee('/programs/spark-teacher-academy');
+        $this->get('/programs/spark-teacher-academy')->assertStatus(301)->assertRedirect('/spark-teacher-academy');
     }
 
     public function test_valid_registration_is_normalised_and_saved_with_consent(): void
@@ -114,7 +115,7 @@ class SparkTeacherAcademyTest extends TestCase
         $this->assertDatabaseCount('program_registrations', 0);
 
         $closed->update(['status' => 'draft']);
-        $this->get('/programs/spark-teacher-academy')->assertNotFound();
+        $this->get('/spark-teacher-academy')->assertNotFound();
         $this->get('/')->assertDontSee('teacher-academy', false);
     }
 

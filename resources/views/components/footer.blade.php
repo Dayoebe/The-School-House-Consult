@@ -38,7 +38,7 @@
                 <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#ffb47d]">Explore</h3>
                 <div class="mt-4 space-y-2">
                     @if($navigationSparkTeacherAcademy)
-                        <a class="block font-extrabold text-[#7bd7c4] hover:text-white" href="{{ route('programs.show', $navigationSparkTeacherAcademy) }}"><i class="fa-solid fa-chalkboard-user mr-2" aria-hidden="true"></i>The Spark Teacher Academy</a>
+                        <a class="block font-extrabold text-[#7bd7c4] hover:text-white" href="{{ $navigationSparkTeacherAcademy->publicUrl() }}"><i class="fa-solid fa-chalkboard-user mr-2" aria-hidden="true"></i>The Spark Teacher Academy</a>
                     @endif
                     @foreach (['programs.index' => 'Programmes & training', 'team' => 'Leadership', 'resources.index' => 'Resources', 'case-studies.index' => 'Case studies', 'faq' => 'FAQs'] as $route => $label)
                         <a class="block text-[12px] text-slate-300 hover:text-white"

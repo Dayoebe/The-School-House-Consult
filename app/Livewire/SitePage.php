@@ -33,6 +33,13 @@ class SitePage extends Component
     public function mount(?Service $service = null, ?Program $program = null, ?Article $article = null, ?CaseStudy $caseStudy = null): void
     {
         $this->page = request()->route()->getName();
+        if ($this->page === 'programs.academy') {
+            $this->page = 'programs.show';
+            $this->slug = 'spark-teacher-academy';
+
+            return;
+        }
+
         foreach (['service', 'program', 'article', 'caseStudy'] as $parameter) {
             if ($record = request()->route($parameter)) {
                 $this->slug = $record->slug;
@@ -123,7 +130,9 @@ class SitePage extends Component
             }
         }
         [$title, $description] = $meta[$this->page];
-        $canonical = route($this->page, $this->slug ? [$this->slug] : []);
+        $canonical = $record instanceof Program
+            ? $record->publicUrl()
+            : route($this->page, $this->slug ? [$this->slug] : []);
         $query = array_filter(['category' => $this->page === 'resources.index' ? $this->category : '', 'page' => $this->getPage() > 1 ? $this->getPage() : null]);
         if ($query) {
             $canonical .= '?'.http_build_query($query);

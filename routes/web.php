@@ -20,6 +20,8 @@ Route::get('/about', SitePage::class)->name('about');
 Route::get('/services', SitePage::class)->name('services.index');
 Route::get('/services/{service:slug}', SitePage::class)->name('services.show');
 Route::get('/programs', SitePage::class)->name('programs.index');
+Route::get('/spark-teacher-academy', SitePage::class)->name('programs.academy');
+Route::permanentRedirect('/programs/spark-teacher-academy', '/spark-teacher-academy');
 Route::get('/programs/{program:slug}', SitePage::class)->name('programs.show');
 Route::get('/summer-spark', SitePage::class)->name('summer-spark');
 Route::get('/team', SitePage::class)->name('team');

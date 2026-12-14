@@ -49,6 +49,15 @@ class Program extends Model
         return $this->status === 'published' && $this->registrations_open;
     }
 
+    public function publicUrl(): string
+    {
+        if ($this->slug === 'spark-teacher-academy') {
+            return route('programs.academy');
+        }
+
+        return route('programs.show', $this);
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';
