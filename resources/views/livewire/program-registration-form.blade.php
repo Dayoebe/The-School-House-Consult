@@ -30,7 +30,7 @@
                 <dl class="mt-5 grid gap-3 text-[12px] sm:grid-cols-3">
                     <div class="rounded-xl bg-white p-4"><dt class="font-bold text-slate-500">Account name</dt><dd class="mt-1 font-extrabold text-slate-950">{{ config('site.academy_bank.account_name') }}</dd></div>
                     <div class="rounded-xl bg-white p-4"><dt class="font-bold text-slate-500">Account number</dt><dd class="mt-1 select-all font-mono text-[17px] font-extrabold tracking-wider text-slate-950">{{ config('site.academy_bank.account_number') }}</dd></div>
-                    <div class="rounded-xl bg-white p-4"><dt class="font-bold text-slate-500">Bank</dt><dd class="mt-1 font-extrabold text-slate-950">{{ config('site.academy_bank.bank_name') }}</dd></div>
+                    <div class="rounded-xl bg-white p-4"><dt class="font-bold text-slate-500">Bank</dt><dd class="mt-2 flex items-center gap-3 font-extrabold text-slate-950"><img class="h-9 w-9 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1" src="{{ config('site.academy_bank.logo_url') }}" alt="" width="36" height="36" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>{{ config('site.academy_bank.bank_name') }}</span></dd></div>
                 </dl>
                 <p class="mt-4 text-[12px] leading-5 text-slate-600">Programme fee: <strong class="text-slate-900">₦{{ number_format($program->investment_amount) }}</strong>. Payment declarations are reviewed and verified by The School House Consult.</p>
             </section>

@@ -19,6 +19,7 @@ return [
         'account_name' => 'The School House Consult',
         'account_number' => '139622377',
         'bank_name' => 'Providus Bank',
+        'logo_url' => 'https://providusunitybank.com/apple-touch-icon.png',
     ],
     'training_categories' => ['Teacher Development', 'School Leadership', 'Instructional Coaching', 'Educational Technology', 'Curriculum Development', 'School Improvement'],
     'summer_spark' => [
