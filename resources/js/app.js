@@ -230,6 +230,52 @@ document.addEventListener('click', async (event) => {
     }
 });
 
+const copyToClipboard = async (value) => {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(value);
+            return;
+        } catch {
+            // Fall back to the selection-based copy command below.
+        }
+    }
+
+    const temporaryInput = document.createElement('textarea');
+    temporaryInput.value = value;
+    temporaryInput.setAttribute('readonly', '');
+    temporaryInput.style.position = 'fixed';
+    temporaryInput.style.opacity = '0';
+    document.body.append(temporaryInput);
+    temporaryInput.select();
+    const copied = document.execCommand('copy');
+    temporaryInput.remove();
+    if (!copied) throw new Error('Copy command was not accepted.');
+};
+
+document.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-copy-value]');
+    if (!button || button.disabled) return;
+
+    const label = button.querySelector('[data-copy-label]');
+    const labelText = label?.querySelector('span');
+    const labelIcon = label?.querySelector('i');
+    button.disabled = true;
+
+    try {
+        await copyToClipboard(button.dataset.copyValue || '');
+        if (labelText) labelText.textContent = 'Copied';
+        labelIcon?.classList.replace('fa-copy', 'fa-check');
+    } catch {
+        if (labelText) labelText.textContent = 'Select & copy';
+    } finally {
+        window.setTimeout(() => {
+            if (labelText) labelText.textContent = 'Copy';
+            labelIcon?.classList.replace('fa-check', 'fa-copy');
+            button.disabled = false;
+        }, 2200);
+    }
+});
+
 const registerOfflineSupport = () => {
     const source = document.querySelector('meta[name="school-house-service-worker"]')?.content;
     if (!import.meta.env.PROD || !window.isSecureContext || !('serviceWorker' in navigator) || !source) return;
