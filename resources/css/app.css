@@ -68,7 +68,6 @@ main h1, main h2 { font-weight: 600; }
         radial-gradient(circle at 52% 88%, rgb(255 255 255 / .08), transparent 24%);
     content: '';
     pointer-events: none;
-    animation: ambient-drift 18s ease-in-out infinite alternate;
 }
 .public-hero::after {
     position: absolute;
@@ -232,11 +231,6 @@ main section.bg-slate-50:not(.public-hero), main section.bg-slate-100:not(.publi
     background-size: auto, auto, 52px 52px, 52px 52px;
 }
 
-@keyframes ambient-drift {
-    0% { transform: translate3d(-2%, -1%, 0) scale(1); }
-    50% { transform: translate3d(3%, 2%, 0) scale(1.06); }
-    100% { transform: translate3d(-1%, 4%, 0) scale(1.02); }
-}
 @keyframes ornament-float {
     from { transform: translate3d(0, 0, 0) scale(1); }
     to { transform: translate3d(-3rem, 2rem, 0) scale(1.08); }
@@ -249,7 +243,7 @@ dialog::backdrop { backdrop-filter: blur(3px); }
     .button-primary, .button-secondary { width: 100%; }
     input, select, textarea { font-size: 16px !important; }
     main { overflow-wrap: anywhere; }
-    .public-hero::before { inset: -12%; animation-duration: 24s; }
+    .public-hero::before { inset: -12%; }
     .public-hero::after { background-size: 38px 38px; opacity: .7; }
     .section-shell.bg-white::before { right: -20rem; opacity: .75; }
 }
