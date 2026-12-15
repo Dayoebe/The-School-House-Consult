@@ -1,6 +1,6 @@
-<button class="fixed bottom-5 right-5 z-[44] inline-flex min-h-10 items-center gap-2 border border-line bg-white px-3 py-2 text-[12px] font-bold text-navy shadow-[0_10px_30px_rgba(20,45,58,.12)] transition hover:border-orange max-[767px]:right-4" type="button" data-install-app hidden>
+<button class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-5 z-[44] inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-white px-3 py-2 text-[12px] font-bold text-navy shadow-[0_10px_30px_rgba(20,45,58,.12)] transition hover:border-orange max-[640px]:right-4 max-[640px]:h-11 max-[640px]:w-11 max-[640px]:justify-center max-[640px]:p-0" type="button" data-install-app hidden aria-label="Install The School House Consult app" title="Install app">
     <img class="h-5 w-5 object-contain" src="{{ asset('images/brand/icon-32.png') }}" alt="" width="20" height="20">
-    Install app
+    <span class="max-[640px]:sr-only">Install app</span>
 </button>
 <dialog class="m-auto w-[calc(100%-32px)] max-w-md rounded-3xl border-0 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/80" data-install-help aria-labelledby="install-app-title">
     <div class="p-6 sm:p-8">

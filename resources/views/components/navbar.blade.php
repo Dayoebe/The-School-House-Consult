@@ -1,5 +1,5 @@
 <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-xl">
-    <div class="site-container flex min-h-[88px] items-center justify-between gap-8 max-[767px]:min-h-[74px]">
+    <div class="site-container flex min-h-[88px] items-center justify-between gap-8 max-[767px]:min-h-[74px] max-[350px]:gap-2">
         <x-brand />
         <nav id="main-navigation" class="flex items-center gap-6 max-[1279px]:hidden" aria-label="Main navigation">
             <x-desktop-navigation />
