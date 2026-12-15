@@ -19,10 +19,18 @@
     </div>
 </section>
 
-<section class="section-shell bg-white">
-    <div class="site-container grid grid-cols-[.72fr_1.28fr] gap-16 max-[850px]:grid-cols-1">
-        <div><p class="eyebrow">Why we exist</p><h2 class="section-title mt-4">Educational excellence is built deliberately.</h2></div>
-        <div><p class="font-display text-[clamp(22px,2.5vw,31px)] font-medium leading-[1.4] text-navy">We partner with institutions ready to examine what they do, clarify where they are going and strengthen how they get there.</p><p class="mt-6 max-w-3xl text-[15px] leading-8 text-muted">Our work begins with context: the institution, the people it serves and the priorities that matter most. We bring structure to complex questions and help leadership teams move towards practical, reviewable action.</p><a class="mt-7 inline-flex border-b border-orange pb-1 text-[13px] font-bold text-navy" href="{{ route('about') }}">Learn about our approach →</a></div>
+<section class="section-shell overflow-hidden bg-white">
+    <div class="site-container grid grid-cols-[.78fr_1.22fr] items-start gap-16 max-[850px]:grid-cols-1 max-[850px]:gap-10">
+        <div class="relative border-t border-orange/60 pt-7">
+            <p class="eyebrow">Why we exist</p>
+            <h2 class="font-editorial mt-5 max-w-[560px] text-[clamp(44px,5vw,66px)] font-semibold leading-[.96] tracking-[-.035em] text-navy">Educational excellence is built <em class="font-medium text-orange">deliberately.</em></h2>
+        </div>
+        <div class="relative border-l border-line pl-12 max-[850px]:border-l-0 max-[850px]:border-t max-[850px]:pl-0 max-[850px]:pt-10">
+            <span class="font-editorial absolute -left-1 top-[-24px] text-[86px] leading-none text-orange/25 max-[850px]:left-0 max-[850px]:top-2" aria-hidden="true">“</span>
+            <p class="font-editorial relative text-[clamp(28px,3vw,39px)] font-semibold italic leading-[1.2] tracking-[-.018em] text-navy">We partner with institutions ready to examine what they do, clarify where they are going and strengthen how they get there.</p>
+            <p class="mt-7 max-w-3xl text-[15px] leading-8 text-muted">Our work begins with context: the institution, the people it serves and the priorities that matter most. We bring structure to complex questions and help leadership teams move towards practical, reviewable action.</p>
+            <a class="mt-8 inline-flex items-center gap-3 border-b border-orange pb-2 text-[13px] font-bold text-navy transition hover:text-orange" href="{{ route('about') }}">Learn about our approach <span aria-hidden="true">→</span></a>
+        </div>
     </div>
 </section>
 
