@@ -14,7 +14,7 @@
     @else
         <form wire:submit="submit" novalidate>
             <div class="mb-7 border-b border-slate-200 pb-5">
-                <p class="text-[10px] font-extrabold uppercase tracking-widest text-orange">Cohort 1 application</p>
+                <p class="text-[12px] font-extrabold uppercase tracking-widest text-orange">Cohort 1 application</p>
                 <h3 class="mt-2 text-[24px] font-extrabold tracking-[-.03em] text-slate-950">Tell us about your professional practice</h3>
                 <p class="mt-2 text-[12px] leading-6 text-slate-500">Fields marked with an asterisk are required. Submitting this form is an application, not confirmation of payment or admission.</p>
             </div>
@@ -23,7 +23,7 @@
                 <div class="flex items-start gap-3">
                     <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-800" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
                     <div class="min-w-0 flex-1">
-                        <p class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-800">Bank transfer details</p>
+                        <p class="text-[12px] font-extrabold uppercase tracking-widest text-emerald-800">Bank transfer details</p>
                         <h4 id="academy-payment-heading" class="mt-1 text-[18px] font-extrabold text-slate-950">Pay the programme fee</h4>
                     </div>
                 </div>
@@ -32,7 +32,7 @@
                     <div class="rounded-xl bg-white p-4"><dt class="font-bold text-slate-500">Account number</dt><dd class="mt-1 select-all font-mono text-[17px] font-extrabold tracking-wider text-slate-950">{{ config('site.academy_bank.account_number') }}</dd></div>
                     <div class="rounded-xl bg-white p-4"><dt class="font-bold text-slate-500">Bank</dt><dd class="mt-1 font-extrabold text-slate-950">{{ config('site.academy_bank.bank_name') }}</dd></div>
                 </dl>
-                <p class="mt-4 text-[11px] leading-5 text-slate-600">Programme fee: <strong class="text-slate-900">₦{{ number_format($program->investment_amount) }}</strong>. Payment declarations are reviewed and verified by The School House Consult.</p>
+                <p class="mt-4 text-[12px] leading-5 text-slate-600">Programme fee: <strong class="text-slate-900">₦{{ number_format($program->investment_amount) }}</strong>. Payment declarations are reviewed and verified by The School House Consult.</p>
             </section>
 
             @if($errors->any())
@@ -75,7 +75,7 @@
             </label>
             @error('consent')<p class="mt-2 text-[12px] text-red-700">{{ $message }}</p>@enderror
 
-            <button class="mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-orange px-6 py-3 text-[12px] font-extrabold text-slate-950 transition hover:bg-[#ff9b55] disabled:opacity-60 sm:w-auto" type="submit" wire:loading.attr="disabled" wire:target="submit">
+            <button class="mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-orange px-6 py-3 text-[12px] font-extrabold text-slate-950 transition hover:bg-[#b88c54] disabled:opacity-60 sm:w-auto" type="submit" wire:loading.attr="disabled" wire:target="submit">
                 <span wire:loading.remove wire:target="submit">Submit application <span aria-hidden="true">→</span></span>
                 <span wire:loading wire:target="submit" role="status">Submitting your application…</span>
             </button>

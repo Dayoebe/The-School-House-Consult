@@ -27,7 +27,7 @@ main h1, main h2 { font-weight: 600; }
 @layer components {
     .site-container { @apply mx-auto w-[calc(100%-48px)] max-w-7xl max-[640px]:w-[calc(100%-32px)]; }
     .section-shell { @apply py-20 max-[640px]:py-14; }
-    .eyebrow { @apply text-[11px] font-bold uppercase tracking-[.18em] text-orange; }
+    .eyebrow { @apply text-[12px] font-bold uppercase tracking-[.18em] text-orange; }
     .display-title { @apply font-display text-[clamp(44px,6vw,78px)] font-semibold leading-[1.03] tracking-[-.035em]; }
     .section-title { @apply font-display text-[clamp(34px,4vw,54px)] font-semibold leading-[1.08] tracking-[-.025em] text-navy; }
     .button-primary { @apply inline-flex min-h-[50px] items-center justify-center rounded-sm bg-orange px-6 py-3 text-[13px] font-bold text-navy transition hover:bg-[#b88c54]; }
@@ -69,6 +69,9 @@ main h1, main h2 { font-weight: 600; }
 .public-hero [class*='border-white'] { border-color: rgb(255 255 255 / .15); }
 .public-hero img { box-shadow: 0 28px 70px rgb(0 0 0 / .22); }
 .public-hero .bg-white .text-navy { color: var(--forest) !important; }
+.public-hero .hero-mission-card, .public-hero .hero-mission-card p { color: var(--forest) !important; }
+.public-hero .hero-mission-card .eyebrow { color: #9a6f38 !important; }
+.public-hero .button-primary, .public-hero a.bg-orange { color: var(--forest) !important; }
 
 main section.bg-slate-50, main section.bg-slate-100 { background-color: var(--porcelain); }
 main section.bg-slate-950 { background-color: var(--forest); }
