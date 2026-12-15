@@ -22,14 +22,14 @@
 <section class="section-shell overflow-hidden bg-white">
     <div class="site-container grid grid-cols-[.78fr_1.22fr] items-start gap-16 max-[850px]:grid-cols-1 max-[850px]:gap-10">
         <div class="relative border-t border-orange/60 pt-7">
-            <p class="eyebrow">Why we exist</p>
+            <p class="eyebrow flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-full bg-orange/10 text-orange"><i class="fa-solid fa-compass" aria-hidden="true"></i></span>Why we exist</p>
             <h2 class="font-editorial mt-5 max-w-[560px] text-[clamp(44px,5vw,66px)] font-semibold leading-[.96] tracking-[-.035em] text-navy">Educational excellence is built <em class="font-medium text-orange">deliberately.</em></h2>
         </div>
         <div class="relative border-l border-line pl-12 max-[850px]:border-l-0 max-[850px]:border-t max-[850px]:pl-0 max-[850px]:pt-10">
-            <span class="font-editorial absolute -left-1 top-[-24px] text-[86px] leading-none text-orange/25 max-[850px]:left-0 max-[850px]:top-2" aria-hidden="true">“</span>
+            <span class="mb-5 grid h-11 w-11 place-items-center rounded-full bg-orange/10 text-lg text-orange" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></span>
             <p class="font-editorial relative text-[clamp(28px,3vw,39px)] font-semibold italic leading-[1.2] tracking-[-.018em] text-navy">We partner with institutions ready to examine what they do, clarify where they are going and strengthen how they get there.</p>
-            <p class="mt-7 max-w-3xl text-[15px] leading-8 text-muted">Our work begins with context: the institution, the people it serves and the priorities that matter most. We bring structure to complex questions and help leadership teams move towards practical, reviewable action.</p>
-            <a class="mt-8 inline-flex items-center gap-3 border-b border-orange pb-2 text-[13px] font-bold text-navy transition hover:text-orange" href="{{ route('about') }}">Learn about our approach <span aria-hidden="true">→</span></a>
+            <div class="mt-7 flex max-w-3xl items-start gap-4"><span class="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy/5 text-[13px] text-navy" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span><p class="text-[15px] leading-8 text-muted">Our work begins with context: the institution, the people it serves and the priorities that matter most. We bring structure to complex questions and help leadership teams move towards practical, reviewable action.</p></div>
+            <a class="mt-8 inline-flex items-center gap-3 border-b border-orange pb-2 text-[13px] font-bold text-navy transition hover:text-orange" href="{{ route('about') }}">Learn about our approach <i class="fa-solid fa-arrow-right-long text-[11px]" aria-hidden="true"></i></a>
         </div>
     </div>
 </section>
