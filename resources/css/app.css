@@ -177,21 +177,6 @@ main section.bg-slate-50:not(.public-hero), main section.bg-slate-100:not(.publi
         transform: translateY(-2px);
         box-shadow: 0 12px 28px rgb(20 45 58 / .16);
     }
-    #main-navigation a, #main-navigation summary { position: relative; }
-    #main-navigation a::after, #main-navigation summary::after {
-        position: absolute;
-        right: 0;
-        bottom: -7px;
-        left: 0;
-        height: 2px;
-        border-radius: 9999px;
-        background: var(--gold);
-        content: '';
-        transform: scaleX(0);
-        transform-origin: center;
-        transition: transform .25s ease;
-    }
-    #main-navigation a:hover::after, #main-navigation summary:hover::after { transform: scaleX(1); }
     main a .fa-arrow-right, main a .fa-arrow-right-long, main a .fa-arrow-up-right-from-square {
         transition: transform .25s ease;
     }
