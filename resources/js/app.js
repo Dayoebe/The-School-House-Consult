@@ -183,6 +183,44 @@ const initialiseShell = () => {
     galleryDialog?.addEventListener('click', (event) => {
         if (event.target === galleryDialog) galleryDialog.close();
     });
+
+    const supportsExpressiveHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (supportsExpressiveHover) {
+        document.querySelectorAll('.editorial-card, article.group, main a.group').forEach((card) => {
+            card.classList.add('cursor-reactive');
+            card.addEventListener('pointermove', (event) => {
+                const bounds = card.getBoundingClientRect();
+                const horizontal = (event.clientX - bounds.left) / bounds.width;
+                const vertical = (event.clientY - bounds.top) / bounds.height;
+                card.style.setProperty('--hover-x', `${(horizontal * 100).toFixed(1)}%`);
+                card.style.setProperty('--hover-y', `${(vertical * 100).toFixed(1)}%`);
+                card.style.setProperty('--tilt-x', `${((0.5 - vertical) * 2.4).toFixed(2)}deg`);
+                card.style.setProperty('--tilt-y', `${((horizontal - 0.5) * 2.4).toFixed(2)}deg`);
+            });
+            card.addEventListener('pointerleave', () => {
+                card.style.setProperty('--hover-x', '50%');
+                card.style.setProperty('--hover-y', '50%');
+                card.style.setProperty('--tilt-x', '0deg');
+                card.style.setProperty('--tilt-y', '0deg');
+            });
+        });
+
+        document.querySelectorAll('.public-hero img').forEach((image) => {
+            image.classList.add('cursor-parallax');
+            image.addEventListener('pointermove', (event) => {
+                const bounds = image.getBoundingClientRect();
+                const horizontal = (event.clientX - bounds.left) / bounds.width;
+                const vertical = (event.clientY - bounds.top) / bounds.height;
+                image.style.setProperty('--image-tilt-x', `${((0.5 - vertical) * 2).toFixed(2)}deg`);
+                image.style.setProperty('--image-tilt-y', `${((horizontal - 0.5) * 2).toFixed(2)}deg`);
+            });
+            image.addEventListener('pointerleave', () => {
+                image.style.setProperty('--image-tilt-x', '0deg');
+                image.style.setProperty('--image-tilt-y', '0deg');
+            });
+        });
+    }
 };
 
 let installationPrompt = null;

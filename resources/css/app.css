@@ -160,6 +160,7 @@ main section.bg-slate-50:not(.public-hero), main section.bg-slate-100:not(.publi
     left: 0;
     height: 3px;
     background: linear-gradient(90deg, var(--gold), #78a9a0, var(--gold));
+    z-index: 2;
     content: '';
     transform: scaleX(0);
     transform-origin: left;
@@ -182,16 +183,42 @@ main section.bg-slate-50:not(.public-hero), main section.bg-slate-100:not(.publi
     }
     main a:hover .fa-arrow-right, main a:hover .fa-arrow-right-long { transform: translateX(4px); }
     main a:hover .fa-arrow-up-right-from-square { transform: translate(2px, -2px); }
-    .section-shell article.group {
-        transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    .cursor-reactive {
+        --hover-x: 50%;
+        --hover-y: 50%;
+        --tilt-x: 0deg;
+        --tilt-y: 0deg;
+        position: relative;
+        isolation: isolate;
+        transform: perspective(900px) translateY(0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+        transform-style: preserve-3d;
+        transition: transform .22s ease-out, box-shadow .3s ease, border-color .3s ease;
     }
-    .section-shell article.group:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 18px 42px rgb(20 45 58 / .09);
+    .cursor-reactive::after {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: radial-gradient(circle 190px at var(--hover-x) var(--hover-y), rgb(196 154 98 / .18), transparent 68%);
+        content: '';
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s ease;
     }
-    .public-hero img { transition: transform .6s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease; }
-    .public-hero img:hover {
-        transform: scale(1.015);
+    .cursor-reactive > * { position: relative; z-index: 1; }
+    .cursor-reactive:hover {
+        transform: perspective(900px) translateY(-5px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+        box-shadow: 0 20px 48px rgb(20 45 58 / .12);
+    }
+    .cursor-reactive:hover::after { opacity: 1; }
+    .cursor-parallax {
+        --image-tilt-x: 0deg;
+        --image-tilt-y: 0deg;
+        transform: perspective(1100px) scale(1) rotateX(var(--image-tilt-x)) rotateY(var(--image-tilt-y));
+        transition: transform .32s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease;
+        will-change: transform;
+    }
+    .cursor-parallax:hover {
+        transform: perspective(1100px) scale(1.018) rotateX(var(--image-tilt-x)) rotateY(var(--image-tilt-y));
         box-shadow: 0 32px 78px rgb(0 0 0 / .3);
     }
 }
