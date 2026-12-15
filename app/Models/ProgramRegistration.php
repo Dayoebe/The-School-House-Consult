@@ -17,12 +17,15 @@ class ProgramRegistration extends Model
     protected $fillable = [
         'program_id', 'registration_reference', 'full_name', 'email', 'phone', 'whatsapp_number',
         'professional_role', 'institution', 'state', 'teaching_experience', 'motivation',
-        'additional_information', 'consent_at',
+        'additional_information', 'consent_at', 'payment_declared_at',
     ];
 
     protected function casts(): array
     {
-        return ['consent_at' => 'datetime'];
+        return [
+            'consent_at' => 'datetime',
+            'payment_declared_at' => 'datetime',
+        ];
     }
 
     public function program(): BelongsTo

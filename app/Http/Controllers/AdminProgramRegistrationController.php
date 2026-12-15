@@ -38,7 +38,7 @@ class AdminProgramRegistrationController extends Controller
             }
 
             fwrite($output, "\xEF\xBB\xBF");
-            fputcsv($output, ['Reference', 'Programme', 'Cohort', 'Applicant', 'Email', 'Phone', 'WhatsApp', 'Role', 'Institution', 'State', 'Experience', 'Motivation', 'Additional information', 'Status', 'Submitted']);
+            fputcsv($output, ['Reference', 'Programme', 'Cohort', 'Applicant', 'Email', 'Phone', 'WhatsApp', 'Role', 'Institution', 'State', 'Experience', 'Motivation', 'Additional information', 'Payment declared', 'Status', 'Submitted']);
 
             foreach ($registrations as $registration) {
                 fputcsv($output, array_map($this->escapeSpreadsheetCell(...), [
@@ -55,6 +55,7 @@ class AdminProgramRegistrationController extends Controller
                     $registration->teaching_experience,
                     $registration->motivation,
                     $registration->additional_information,
+                    $registration->payment_declared_at?->toIso8601String(),
                     $registration->status,
                     $registration->created_at->toIso8601String(),
                 ]));

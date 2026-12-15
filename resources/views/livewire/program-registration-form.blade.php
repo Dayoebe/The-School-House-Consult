@@ -19,6 +19,22 @@
                 <p class="mt-2 text-[12px] leading-6 text-slate-500">Fields marked with an asterisk are required. Submitting this form is an application, not confirmation of payment or admission.</p>
             </div>
 
+            <section class="mb-7 rounded-2xl border border-emerald-200 bg-emerald-50 p-5" aria-labelledby="academy-payment-heading">
+                <div class="flex items-start gap-3">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-800" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-800">Bank transfer details</p>
+                        <h4 id="academy-payment-heading" class="mt-1 text-[18px] font-extrabold text-slate-950">Pay the programme fee</h4>
+                    </div>
+                </div>
+                <dl class="mt-5 grid gap-3 text-[12px] sm:grid-cols-3">
+                    <div class="rounded-xl bg-white p-4"><dt class="font-bold text-slate-500">Account name</dt><dd class="mt-1 font-extrabold text-slate-950">{{ config('site.academy_bank.account_name') }}</dd></div>
+                    <div class="rounded-xl bg-white p-4"><dt class="font-bold text-slate-500">Account number</dt><dd class="mt-1 select-all font-mono text-[17px] font-extrabold tracking-wider text-slate-950">{{ config('site.academy_bank.account_number') }}</dd></div>
+                    <div class="rounded-xl bg-white p-4"><dt class="font-bold text-slate-500">Bank</dt><dd class="mt-1 font-extrabold text-slate-950">{{ config('site.academy_bank.bank_name') }}</dd></div>
+                </dl>
+                <p class="mt-4 text-[11px] leading-5 text-slate-600">Programme fee: <strong class="text-slate-900">₦{{ number_format($program->investment_amount) }}</strong>. Payment declarations are reviewed and verified by The School House Consult.</p>
+            </section>
+
             @if($errors->any())
                 <div class="mb-6 border-l-4 border-red-600 bg-red-50 p-4 text-[13px] text-red-800" role="alert" tabindex="-1" x-init="$el.focus()">
                     Please review the highlighted fields below.
@@ -46,6 +62,12 @@
                 <label for="academy-website">Leave this field empty</label>
                 <input id="academy-website" type="text" wire:model="website" tabindex="-1" autocomplete="off">
             </div>
+
+            <label class="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-[12px] leading-6 text-slate-700" for="academy-payment-made">
+                <input id="academy-payment-made" class="mt-1 rounded border-slate-300 text-teal focus:ring-teal" type="checkbox" wire:model="payment_made">
+                <span><strong class="text-slate-950">I have made payment</strong><br>I have transferred the programme fee to the Providus Bank account shown above. The payment is subject to verification.</span>
+            </label>
+            @error('payment_made')<p class="mt-2 text-[12px] text-red-700">{{ $message }}</p>@enderror
 
             <label class="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-[12px] leading-6 text-slate-700" for="academy-consent">
                 <input id="academy-consent" class="mt-1 rounded border-slate-300 text-teal focus:ring-teal" type="checkbox" wire:model="consent" required>

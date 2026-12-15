@@ -15,6 +15,11 @@ return [
     'map_query' => 'Ekundayo House, Oda Road, Akure, Ondo State, Nigeria',
     'google_site_verification' => env('GOOGLE_SITE_VERIFICATION'),
     'bing_site_verification' => env('BING_SITE_VERIFICATION'),
+    'academy_bank' => [
+        'account_name' => 'The School House Consult',
+        'account_number' => '139622377',
+        'bank_name' => 'Providus Bank',
+    ],
     'training_categories' => ['Teacher Development', 'School Leadership', 'Instructional Coaching', 'Educational Technology', 'Curriculum Development', 'School Improvement'],
     'summer_spark' => [
         'name' => 'My Summer Spark',

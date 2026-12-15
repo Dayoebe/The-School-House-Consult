@@ -22,6 +22,7 @@
                     'Institution' => $registration->institution,
                     'State' => $registration->state,
                     'Teaching experience' => $registration->teaching_experience,
+                    'Payment declaration' => $registration->payment_declared_at ? 'Applicant marked payment as made — verification required' : 'Not marked as paid',
                     'Submitted' => $registration->created_at?->format('j M Y, g:i a'),
                 ] as $label => $value)
                     <tr>

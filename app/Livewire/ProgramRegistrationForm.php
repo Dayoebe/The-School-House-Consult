@@ -43,6 +43,8 @@ class ProgramRegistrationForm extends Component
 
     public bool $consent = false;
 
+    public bool $payment_made = false;
+
     public string $website = '';
 
     #[Locked]
@@ -88,6 +90,7 @@ class ProgramRegistrationForm extends Component
             'teaching_experience' => ['required', Rule::in(['Less than 1 year', '1–2 years', '3–5 years', '6–10 years', 'More than 10 years'])],
             'motivation' => ['required', 'string', 'min:20', 'max:3000'],
             'additional_information' => ['nullable', 'string', 'max:2000'],
+            'payment_made' => ['boolean'],
             'consent' => ['accepted'],
         ]);
 
@@ -106,9 +109,11 @@ class ProgramRegistrationForm extends Component
         RateLimiter::hit($rateLimitKey, 600);
 
         unset($validated['consent']);
+        unset($validated['payment_made']);
         $validated['program_id'] = $program->getKey();
         $validated['registration_reference'] = 'STA1-'.Str::upper((string) Str::ulid());
         $validated['consent_at'] = now();
+        $validated['payment_declared_at'] = $this->payment_made ? now() : null;
         $validated['status'] = 'new';
 
         try {
@@ -140,7 +145,7 @@ class ProgramRegistrationForm extends Component
 
         $this->reset([
             'full_name', 'email', 'phone', 'whatsapp_number', 'professional_role', 'institution',
-            'state', 'teaching_experience', 'motivation', 'additional_information', 'consent',
+            'state', 'teaching_experience', 'motivation', 'additional_information', 'payment_made', 'consent',
         ]);
         $this->submitted = true;
     }

@@ -32,6 +32,7 @@ class ProgramRegistrationFactory extends Factory
             'motivation' => fake()->paragraph(),
             'additional_information' => null,
             'consent_at' => now(),
+            'payment_declared_at' => null,
             'status' => 'new',
         ];
     }
